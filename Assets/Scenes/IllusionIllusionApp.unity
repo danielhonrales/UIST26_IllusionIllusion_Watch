@@ -8126,7 +8126,7 @@ GameObject:
   - component: {fileID: 517906116}
   - component: {fileID: 517906115}
   m_Layer: 5
-  m_Name: Happy2
+  m_Name: Sad2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -8171,7 +8171,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -2811120763546345507, guid: 8dab9f1e3529d374e8d4f6eb6f523552, type: 3}
+  m_Sprite: {fileID: 5601084914263436108, guid: 33babe9a0ddf7dd4086e76978d41a2b2, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -11745,7 +11745,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 982861969}
         m_TargetAssemblyTypeName: InteractionManager, Assembly-CSharp
-        m_MethodName: Phone
+        m_MethodName: AC
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -11805,7 +11805,7 @@ GameObject:
   - component: {fileID: 1046390368}
   - component: {fileID: 1046390367}
   m_Layer: 5
-  m_Name: Happy1
+  m_Name: Sad1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -11850,7 +11850,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 3430731425556678895, guid: 5386f716ce7feec4e877d2e18d9e8e01, type: 3}
+  m_Sprite: {fileID: 1885003711856960554, guid: 77d6640c0956750479b89fbf1c354e3b, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -23481,7 +23481,7 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
+    rgba: 4278190080
   m_fontColor: {r: 0, g: 0, b: 0, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -24511,7 +24511,7 @@ GameObject:
   - component: {fileID: 1382999425}
   - component: {fileID: 1382999424}
   m_Layer: 5
-  m_Name: Happy3
+  m_Name: Sad3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -24556,7 +24556,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 325572548155153101, guid: 3de6c65ca97311e40865eda3e3708a50, type: 3}
+  m_Sprite: {fileID: -121261048423540793, guid: 6f9e3d6a4f4095e4c89b931953fd2180, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -37700,7 +37700,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Turn
+  m_text: turn
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}

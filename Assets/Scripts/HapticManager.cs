@@ -207,8 +207,8 @@ public class HapticManager : MonoBehaviour
         float time = 0;
 
         // Thermal - Hot
-        pattern.thermalPulses.Add(new(0, time, 4, 2.0f, 1));
-        time += preheat_time;
+        pattern.thermalPulses.Add(new(0, time, 4, 2.3f, 1));
+        //time += preheat_time;
 
         // Inward - Motion
         watchCommands.Add(new(time, motion_duration, 100));
@@ -277,7 +277,7 @@ public class HapticManager : MonoBehaviour
 
         // Thermal - Cold
         pattern.thermalPulses.Add(new(0, time, 4, 2.3f, -1));
-        time += preheat_time;
+        //time += preheat_time;
 
         // Saltation
         for (int i = 0; i < hop_count; i++)
@@ -334,7 +334,7 @@ public class HapticManager : MonoBehaviour
         float mult = Math.Abs(setTemp - 32f) / 16f;
         if (setTemp >= 32f)
         {
-            pattern.thermalPulses.Add(new(0, time, 1, 2f + mult, 1));
+            pattern.thermalPulses.Add(new(0, time, 1, 2f + mult + .2f, 1));
         } else
         {
             pattern.thermalPulses.Add(new(0, time, 1, 2f + mult, -1));
@@ -461,7 +461,7 @@ public class HapticManager : MonoBehaviour
         List<WatchCommand> watchCommands = new();
         float time = 0;
 
-        pattern.thermalPulses.Add(new(0, time, 4, 2.1f, 1));
+        pattern.thermalPulses.Add(new(0, time, 4, 2.3f, 1));
 
         for (int i = 0; i < 3; i++)
         {
@@ -496,7 +496,7 @@ public class HapticManager : MonoBehaviour
         float time = 0;
 
         // Thermal - Hot
-        pattern.thermalPulses.Add(new(0, time, 4f, 2.0f, 1));
+        pattern.thermalPulses.Add(new(0, time, 4f, 2.3f, 1));
         //time += preheat_time;
 
         // Inward - Motion
@@ -551,7 +551,7 @@ public class HapticManager : MonoBehaviour
         float time = 0;
 
         // Thermal - Hot
-        pattern.thermalPulses.Add(new(0, time, 3f, 1.8f, 1));
+        pattern.thermalPulses.Add(new(0, time, 3f, 2.3f, 1));
         //time += preheat_time;
 
         // Inward - Motion
@@ -596,7 +596,7 @@ public class HapticManager : MonoBehaviour
         float time = 0;
 
         // Thermal - Hot
-        pattern.thermalPulses.Add(new(0, time, 2.5f, 1.6f, 1));
+        pattern.thermalPulses.Add(new(0, time, 2.5f, 2.3f, 1));
         //time += preheat_time;
 
         // Inward - Motion
@@ -648,21 +648,18 @@ public class HapticManager : MonoBehaviour
         SendWatchCommands(startTimeDelay, watchCommands);
     }
 
-    public void Happy1()
+    public void Sad1()
     {
         PatternInfo pattern = new();
         List<WatchCommand> watchCommands = new();
         float time = 0;
 
         // Thermal - Cold
-        pattern.thermalPulses.Add(new(0, time, 3, 1.8f, -1));
+        pattern.thermalPulses.Add(new(0, time, 1, 2.3f, -1));
 
-        // Inward - Motion
-        pattern.tactilePulses.Add(new(0, time, motion_duration, 60, 1, 1));
-        time += motion_interval;
-        pattern.tactilePulses.Add(new(1, time, motion_duration, 60, 1, 1));
-        time += motion_interval;
-        watchCommands.Add(new(time, motion_duration, 60, 1, 1));
+        pattern.tactilePulses.Add(new(0, time, 0.7f, 100));
+        pattern.tactilePulses.Add(new(1, time, 0.7f, 100));
+        watchCommands.Add(new(time, 0.7f, 100));
 
         // Send info
         pattern.sendTime = GetMasterClockTime();
@@ -677,21 +674,21 @@ public class HapticManager : MonoBehaviour
         SendWatchCommands(startTimeDelay, watchCommands);
     }
 
-    public void Happy2()
+    public void Sad2()
     {
         PatternInfo pattern = new();
         List<WatchCommand> watchCommands = new();
         float time = 0;
 
         // Thermal - Cold
-        pattern.thermalPulses.Add(new(0, time, 4, 2.1f, -1));
+        pattern.thermalPulses.Add(new(0, time, 3, 2.3f, -1));
 
         // Inward - Motion
-        pattern.tactilePulses.Add(new(0, time, motion_duration * 1.6f, 80, 1, 1));
-        time += motion_interval * 2f;
-        pattern.tactilePulses.Add(new(1, time, motion_duration * 1.6f, 80, 1, 1));
-        time += motion_interval * 2f;
-        watchCommands.Add(new(time, motion_duration * 1.6f, 80, 1, 1));
+        pattern.tactilePulses.Add(new(0, time, motion_duration * 0.7f, 80, 1, 1));
+        time += motion_interval * 0.7f;
+        pattern.tactilePulses.Add(new(1, time, motion_duration * 0.7f, 80, 1, 1));
+        time += motion_interval * 0.7f;
+        watchCommands.Add(new(time, motion_duration * 0.7f, 80, 1, 1));
 
         // Send info
         pattern.sendTime = GetMasterClockTime();
@@ -706,21 +703,21 @@ public class HapticManager : MonoBehaviour
         SendWatchCommands(startTimeDelay, watchCommands);
     }
 
-    public void Happy3()
+    public void Sad3()
     {
         PatternInfo pattern = new();
         List<WatchCommand> watchCommands = new();
         float time = 0;
 
         // Thermal - Cold
-        pattern.thermalPulses.Add(new(0, time, 5, 2.4f, -1));
+        pattern.thermalPulses.Add(new(0, time, 4, 2.4f, -1));
 
         // Inward - Motion
-        pattern.tactilePulses.Add(new(0, time, motion_duration * 2.5f, 100, 1, 1));
-        time += motion_interval * 3f;
-        pattern.tactilePulses.Add(new(1, time, motion_duration * 2.5f, 100, 1, 1));
-        time += motion_interval * 3f;
-        watchCommands.Add(new(time, motion_duration * 2.5f, 100, 1, 1));
+        pattern.tactilePulses.Add(new(0, time, motion_duration, 100, 1, 1));
+        time += motion_interval;
+        pattern.tactilePulses.Add(new(1, time, motion_duration, 100, 1, 1));
+        time += motion_interval;
+        watchCommands.Add(new(time, motion_duration, 100, 1, 1));
 
         // Send info
         pattern.sendTime = GetMasterClockTime();

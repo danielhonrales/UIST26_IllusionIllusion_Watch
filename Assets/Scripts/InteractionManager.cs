@@ -110,6 +110,10 @@ public class InteractionManager : MonoBehaviour
         yield return new WaitForSeconds(2f);
         weatherUI.transform.Find("SpinControl").gameObject.SetActive(true);
         yield return new WaitForSeconds(0.25f);
+        int currentForecastIndex = 0;
+        weatherUI.transform.Find("SpinControl").GetComponent<RectTransform>().rotation = Quaternion.Euler(0f, 0f, 120f);
+        weatherUI.transform.Find("SpinControl").Find("Text").GetComponent<TMP_Text>().text = "turn";
+        weatherUI.transform.Find("SpinControl").Find("Text").GetComponent<RectTransform>().rotation = Quaternion.Euler(0f, 0f, 0f);
         StartCoroutine(RotateFullCircle(weatherUI.transform.Find("SpinControl").gameObject.GetComponent<RectTransform>(), 1.5f));
         
 
@@ -117,8 +121,6 @@ public class InteractionManager : MonoBehaviour
         float dialCooldown = .1f;
         bool dialReady = true;
         dialActive = true;
-        int currentForecastIndex = 0;
-        weatherUI.transform.Find("SpinControl").Find("Text").GetComponent<TMP_Text>().text = "turn";
 
         lastIndex = -1;
 
@@ -289,6 +291,7 @@ public class InteractionManager : MonoBehaviour
         acUI.transform.Find("Temp").gameObject.SetActive(true);
         acUI.transform.Find("Degree").gameObject.SetActive(true);
         acUI.transform.Find("Exit").gameObject.SetActive(true);
+        acUI.transform.Find("Exit").Find("Tap").gameObject.SetActive(false);
         yield return new WaitForSeconds(0.25f);
         StartCoroutine(RotateFullCircle(weatherUI.transform.Find("SpinControl").gameObject.GetComponent<RectTransform>(), 1.5f));
 
@@ -297,6 +300,7 @@ public class InteractionManager : MonoBehaviour
         dialActive = true;
         currentTemp = 32;
         acUI.transform.Find("Temp").gameObject.GetComponent<TMP_Text>().text = currentTemp.ToString();
+        readyToSend = false;
 
         while (dialActive)
         {
@@ -321,6 +325,8 @@ public class InteractionManager : MonoBehaviour
                     }
                 }
 
+                readyToSend = true;
+                acUI.transform.Find("Exit").Find("Tap").gameObject.SetActive(true);
                 acUI.transform.Find("Temp").gameObject.GetComponent<TMP_Text>().text = currentTemp.ToString();
                 UpdateACBackground();
                 hapticManager.Interrupt();
@@ -357,13 +363,19 @@ public class InteractionManager : MonoBehaviour
 
     public void ResetAC()
     {
-        dialActive = false;
-        acUI.transform.Find("SpinControl").gameObject.SetActive(false);
-        acUI.transform.Find("Temp").gameObject.SetActive(false);
-        acUI.transform.Find("Degree").gameObject.SetActive(false);
-        acUI.transform.Find("Exit").gameObject.SetActive(false);
-        acUI.SetActive(false);
-        Breathing();
+        if (readyToSend)
+        {
+            dialActive = false;
+            acUI.transform.Find("SpinControl").gameObject.SetActive(false);
+            acUI.transform.Find("Temp").gameObject.SetActive(false);
+            acUI.transform.Find("Degree").gameObject.SetActive(false);
+            acUI.transform.Find("Exit").gameObject.SetActive(false);
+            acUI.SetActive(false);
+            //Breathing();
+            StartCoroutine(GradualColorChange(background, Color.black, 0.3f));
+
+            Phone();
+        }
     }
 
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -423,6 +435,7 @@ public class InteractionManager : MonoBehaviour
 
     public IEnumerator PhoneHelper()
     {
+        yield return new WaitForSeconds(1f);
         // Call
         clockFace.gameObject.SetActive(false);
         phoneUI.SetActive(true);
@@ -439,6 +452,7 @@ public class InteractionManager : MonoBehaviour
         yield return new WaitForSeconds(3);
         phoneUI.transform.Find("Response").Find("Intro").gameObject.SetActive(false);
         phoneUI.transform.Find("Controls").gameObject.SetActive(true);
+        phoneUI.transform.Find("Controls").Find("Exit").Find("Tap").gameObject.SetActive(false);
 
         emoteIndex = 3;
         SetEmote();
@@ -446,6 +460,7 @@ public class InteractionManager : MonoBehaviour
         dialActive = true;
         float dialCooldown = 0.1f;
         bool dialReady = true;
+        readyToSend = false;
 
         while (dialActive)
         {
@@ -470,6 +485,7 @@ public class InteractionManager : MonoBehaviour
                 }
 
                 readyToSend = true;
+                phoneUI.transform.Find("Controls").Find("Exit").Find("Tap").gameObject.SetActive(true);
                 SetEmote();
 
                 StartCoroutine(ReenableDial(dialCooldown, () =>
@@ -523,15 +539,15 @@ public class InteractionManager : MonoBehaviour
         }
         else if (emoteIndex == 4) 
         {
-            hapticManager.Happy1();
+            hapticManager.Sad1();
         }
         else if (emoteIndex == 5) 
         {
-            hapticManager.Happy2();
+            hapticManager.Sad2();
         }
         else if (emoteIndex == 6) 
         {
-            hapticManager.Happy3();
+            hapticManager.Sad3();
         } 
         else
         {
@@ -545,12 +561,12 @@ public class InteractionManager : MonoBehaviour
 
         if (emoteIndex >= 3)
         {
-            // neutral → hot (white → red)
-            targetColor = Color.Lerp(Color.black, new Color32(31, 99, 76, 255), (float)(emoteIndex - 3) / emoteLevels);
+            // sad
+            targetColor = Color.Lerp(Color.black, new Color32(30, 124, 179, 255), (float)(emoteIndex - 3) / emoteLevels);
         }
         else
         {
-            // cold → neutral (blue → white)
+            // angry
             targetColor = Color.Lerp(new Color32(99, 35, 31, 255), Color.black, ((float)(emoteIndex - 3) + emoteLevels) / emoteLevels);
         }
 
@@ -559,10 +575,14 @@ public class InteractionManager : MonoBehaviour
 
     public void OnBackButton(string state)
     {
-        if (state == "down" && readyToSend)
+        /* if (state == "down" && readyToSend)
         {
             readyToSend = false;
             StartCoroutine(Send());
+        } */
+        if (state == "down")
+        {
+            Application.Quit();
         }
     }
 
@@ -579,24 +599,27 @@ public class InteractionManager : MonoBehaviour
 
     public IEnumerator Send()
     {
-        dialActive = false;
-        phoneUI.transform.Find("Controls").gameObject.SetActive(false);
-        phoneUI.transform.Find("Response").Find("Sent").gameObject.SetActive(true);
-        StartCoroutine(Wiggle(emotes[emoteIndex].GetComponent<RectTransform>()));
-        SetEmote();
-        yield return new WaitForSeconds(4);
-        ResetPhone();
+        if (readyToSend)
+        {
+            dialActive = false;
+            phoneUI.transform.Find("Controls").gameObject.SetActive(false);
+            phoneUI.transform.Find("Response").Find("Sent").gameObject.SetActive(true);
+            StartCoroutine(Wiggle(emotes[emoteIndex].GetComponent<RectTransform>(), 15, 20, 2));
+            SetEmote();
+            yield return new WaitForSeconds(4);
+            ResetPhone();
+        }
     }
 
     public void ResetPhone()
     {
-        phoneUI.SetActive(false);
         emoteIndex = -1;
         SetEmote();
+        phoneUI.transform.Find("Response").gameObject.SetActive(false);
         phoneUI.transform.Find("Response").Find("Sent").gameObject.SetActive(false);
         phoneUI.transform.Find("Response").Find("Intro").gameObject.SetActive(true);
         clockFace.gameObject.SetActive(true);
-        StartCoroutine(GradualColorChange(background, Color.black, 0.5f));
+        StartCoroutine(GradualColorChange(background, Color.black, 0.2f));
         StartCoroutine(EndSession());
     }
 
@@ -604,6 +627,7 @@ public class InteractionManager : MonoBehaviour
     {
         phoneUI.transform.Find("Thanks").gameObject.SetActive(true);
         yield return new WaitForSeconds(3);
+        phoneUI.SetActive(false);
         phoneUI.transform.Find("Thanks").gameObject.SetActive(false);
         startUI.SetActive(true);
     }
